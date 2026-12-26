@@ -1,0 +1,41 @@
+<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Пользователи" Height="520" Width="820" MinWidth="600" MinHeight="350"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock x:Name="authTextBlock" DockPanel.Dock="Right" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <TextBlock Text="Пользователи" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <!-- Поиск по ФИО: срабатывает при вводе -->
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Поиск по ФИО"/>
+            <TextBox x:Name="searchBox" TextChanged="searchBox_TextChanged"/>
+        </StackPanel>
+
+        <DataGrid x:Name="userTable" Grid.Row="2" ColumnWidth="*" AutoGenerateColumns="False"
+                  IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ФИО" Binding="{Binding Fio}"/>
+                <DataGridTextColumn Header="Логин" Binding="{Binding Login}"/>
+                <DataGridTextColumn Header="Роль" Binding="{Binding RoleEmployee.RoleEmployeeName}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,8,0,0">
+            <Button Content="Добавить" Click="addButton_Click"/>
+            <Button Content="Редактировать" Click="editButton_Click"/>
+            <Button Content="Удалить" Click="deleteButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
